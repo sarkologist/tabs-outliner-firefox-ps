@@ -5,19 +5,28 @@ Guidance for AI coding agents (and humans) working in this repo. See
 
 ## Development workflow (required)
 
-Follow this for any code-change task:
+<!-- shared:git-basics -->
+- Stage explicit paths; never `git add -A`, `git add .` or `git commit -a`.
+- Never fold edits you did not make into your own commit, and never discard or overwrite them. Whether to commit them separately is the repository's rule, else leave them and say so.
+- When another session is working in the checkout (a hook refuses your edit saying so, or edits you did not make appear while you work), move your work to a git worktree under `~/worktrees/<repo>/`, outside any synced folder. Land it the repository's way: through its pull request, or, where it commits to the default branch directly, by rebasing onto that branch and running `git merge --ff-only` in the main checkout, which refuses rather than overwrite edits there. Resolve conflicts keeping both sides' intent and re-run the checks; if you cannot tell what the other side intended, stop and say so. Where you cannot create or remove a worktree (a Cowork folder), work in the checkout and stage only the files you changed; if one of them also holds edits you did not make, leave it and say so.
+- Once the work has landed (its pull request merged, or its commits on the default branch) and the worktree has nothing uncommitted or untracked, remove the worktree and its branch. If it has not landed when you finish, leave it and say where it is.
+- `AGENTS.md` is the repository's one source of agent instructions; `CLAUDE.md`, if there is one, holds only `@AGENTS.md`. Add rules to `AGENTS.md`.
+<!-- /shared:git-basics -->
+<!-- shared:pr-workflow -->
+- Work on a feature branch, in a git worktree if the tree holds edits you did not make; never commit to the default branch.
+- Land every change through a pull request; leave merging to the user unless the repository says otherwise.
+- Before handing back, get a review from an independent agent, unless the repository exempts the change: a fresh, read-only session with no implementation context, pointed at the change and at what is risky in it. Verify each finding against the code, fix what holds (with a test) or record why not, report the outcome in the PR, and re-review after fixes. The repository names the reviewer command and any round limit.
+<!-- /shared:pr-workflow -->
 
-1. **Worktree when the tree is dirty.** Run `git status` first. If there are
-   uncommitted changes (or a long-running process is reading the current
-   checkout), do the work in an isolated `git worktree` so it doesn't disturb
-   the in-progress state. A clean tree just needs a feature branch.
-2. **Always feature branches.** Never commit directly to `master`. Work on a
-   dedicated feature branch. When the work depends on another unmerged branch,
-   stack on it and set the PR base to that branch (not `master`).
-3. **PR when done.** Once the work is complete and the gate is green, open a
-   pull request with `gh`.
-4. **Independent AI review.** After the PR is up, have a different agent review
-   it (see below), then address the feedback and relay the review to the user.
+Here in addition, for any code-change task:
+
+1. Run `git status` first. Also use a worktree when a long-running process is
+   reading the current checkout.
+2. When the work depends on another unmerged branch, stack on it and set the PR
+   base to that branch (not `master`).
+3. Open the PR with `gh` once the work is complete and the gate is green.
+4. Have the independent review done after the PR is up (see below), then address
+   the feedback and relay the review to the user.
 
 **Why:** in-progress work stays isolated, changes land as small reviewable units
 on branches/PRs, and every change gets an automated second-opinion pass before
@@ -51,12 +60,11 @@ relying on eyeballing the result.
 
 ## Independent AI review
 
-- The reviewer must be an independent agent: a fresh session with no context
-  from the implementation, given the diff rather than the author's conclusions.
-  Which tool runs it does not matter — e.g. Claude Code (`claude` on PATH) or
-  codex-cli (`codex`), whichever is available.
-- Run it read-only, scoped to the feature commit(s); tell it to inspect the
-  diff and not modify files:
+- Give the reviewer the diff rather than the author's conclusions. Which tool
+  runs it does not matter — e.g. Claude Code (`claude` on PATH) or codex-cli
+  (`codex`), whichever is available.
+- Scope it to the feature commit(s); tell it to inspect the diff and not modify
+  files:
 
   ```sh
   claude -p --permission-mode plan "Review HEAD — inspect it via 'git show HEAD' \
