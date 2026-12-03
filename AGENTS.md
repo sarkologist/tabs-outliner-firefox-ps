@@ -75,3 +75,10 @@ relying on eyeballing the result.
   ```
 
 - Commits that address review feedback use the suffix `(ai review)`.
+- The PR body records every finding under "Review findings"
+  (`.github/pull_request_template.md`), rejected ones included: accepted with
+  the test that now pins it, or rejected with why. Add the rows of each
+  re-review.
+- Three rounds at most. If the third still leaves findings, do not start a
+  fourth: list what is outstanding in the PR's "Review findings" for the user,
+  noting that the last round's fixes are themselves unreviewed.
