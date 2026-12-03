@@ -75,15 +75,18 @@ relying on eyeballing the result.
   ```
 
 - Commits that address review feedback use the suffix `(ai review)`.
-- Write the PR body from `.github/pull_request_template.md` (`gh pr create
-  --body` does not apply it), and after each round add that round's findings
-  to its "Review findings" table (`gh pr edit <n> --body-file <file>`),
-  rejected ones included. Where the template's comment differs, this rule
-  holds: one row per finding, numbered by round (R1.1, R2.3), and a row saying
-  so for a round that finds nothing. Each row is accepted, with the test that
-  now pins it (or "—" and why nothing can test it); rejected, with why; or
-  accepted but not fixed, with why.
+- Write the PR body from `.github/pull_request_template.md` and pass it with
+  `--body-file` (`gh pr create` run non-interactively does not apply the
+  template). After each round, add that round's findings to the body's
+  "Review findings" table, rejected ones included, starting from the live body
+  so edits made on GitHub survive (`gh pr view <n> --json body -q .body`, then
+  `gh pr edit <n> --body-file <file>`). Where the template's comment differs,
+  this rule holds: one row per finding, numbered by round (R1.1, R2.3), and a
+  row saying so for a round that finds nothing. Each row is accepted, with the
+  test that now pins it (or "—" and why nothing can test it, e.g. a docs-only
+  change); rejected, with why; or accepted but not fixed, with why and "not
+  fixed" under "Pinned by".
 - Three rounds at most, the first review being round one. In round three, fix
-  what holds and then stop: do not start a fourth. Mark the rows left for the
-  user: in "Pinned by", "not fixed" for findings accepted but not fixed, and
-  "unreviewed" beside round three's fixes, which no review has seen.
+  what holds and then stop: do not start a fourth. Mark round three's fixes
+  "unreviewed" under "Pinned by", since no review has seen them; with the "not
+  fixed" rows, they are what is left for the user.
