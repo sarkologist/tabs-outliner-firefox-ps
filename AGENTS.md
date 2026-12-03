@@ -77,11 +77,13 @@ relying on eyeballing the result.
 - Commits that address review feedback use the suffix `(ai review)`.
 - Write the PR body from `.github/pull_request_template.md` (`gh pr create
   --body` does not apply it), and after each round add that round's findings
-  to its "Review findings" table, rejected ones included: one row per finding,
-  numbered by round (R1.1, R2.3), accepted with the test that now pins it (or
-  "—" when nothing can test it), or rejected with why. A round that finds
-  nothing gets a row saying so.
+  to its "Review findings" table (`gh pr edit <n> --body-file <file>`),
+  rejected ones included. Where the template's comment differs, this rule
+  holds: one row per finding, numbered by round (R1.1, R2.3), and a row saying
+  so for a round that finds nothing. Each row is accepted, with the test that
+  now pins it (or "—" and why nothing can test it); rejected, with why; or
+  accepted but not fixed, with why.
 - Three rounds at most, the first review being round one. In round three, fix
-  what holds and then stop: do not start a fourth. Mark what is left in the
-  table for the user: findings accepted but not fixed, and round three's fixes,
-  which no review has seen.
+  what holds and then stop: do not start a fourth. Mark the rows left for the
+  user: in "Pinned by", "not fixed" for findings accepted but not fixed, and
+  "unreviewed" beside round three's fixes, which no review has seen.
