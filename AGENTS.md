@@ -75,10 +75,13 @@ relying on eyeballing the result.
   ```
 
 - Commits that address review feedback use the suffix `(ai review)`.
-- The PR body records every finding under "Review findings"
-  (`.github/pull_request_template.md`), rejected ones included: accepted with
-  the test that now pins it, or rejected with why. Add the rows of each
-  re-review.
-- Three rounds at most. If the third still leaves findings, do not start a
-  fourth: list what is outstanding in the PR's "Review findings" for the user,
-  noting that the last round's fixes are themselves unreviewed.
+- Write the PR body from `.github/pull_request_template.md` (`gh pr create
+  --body` does not apply it), and after each round add that round's findings
+  to its "Review findings" table, rejected ones included: one row per finding,
+  numbered by round (R1.1, R2.3), accepted with the test that now pins it (or
+  "—" when nothing can test it), or rejected with why. A round that finds
+  nothing gets a row saying so.
+- Three rounds at most, the first review being round one. In round three, fix
+  what holds and then stop: do not start a fourth. Mark what is left in the
+  table for the user: findings accepted but not fixed, and round three's fixes,
+  which no review has seen.
