@@ -56,7 +56,7 @@ Mozilla's reviewers.
 A second CI job, `source-repro` (`pnpm run check:source`), unpacks that source
 zip, follows the reviewer build recipe in `docs/reviewer-notes.md`, and fails
 unless the rebuilt `dist/` is byte-identical to the checkout's. It runs on Linux
-and macOS, and `source-repro-cross-os` requires the two builds to match. It
+and macOS, and `source-repro-cross-os` checks that the two builds match. It
 needs a clean tree and network, so it is not part of `pnpm check`; run it
 locally after touching the build, `.gitattributes`, or the reviewer recipe.
 `master` requires `source-repro` (both OSes) and `source-repro-cross-os` too,
