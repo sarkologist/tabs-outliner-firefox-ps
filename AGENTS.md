@@ -59,6 +59,8 @@ unless the rebuilt `dist/` is byte-identical to the checkout's. It runs on Linux
 and macOS, and `source-repro-cross-os` requires the two builds to match. It
 needs a clean tree and network, so it is not part of `pnpm check`; run it
 locally after touching the build, `.gitattributes`, or the reviewer recipe.
+`master` requires `source-repro` (both OSes) and `source-repro-cross-os` too,
+so a pull request cannot merge while the source zip fails to rebuild `dist/`.
 
 The project has a strict **no-manual-testing** contract: the whole suite is
 deterministic and headless. Add unit + e2e coverage for new behavior rather than
