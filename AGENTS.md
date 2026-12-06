@@ -101,4 +101,5 @@ relying on eyeballing the result.
 - Three rounds at most, the first review being round one. In round three, fix
   what holds and then stop: do not start a fourth. Mark round three's fixes
   "unreviewed" under "Pinned by", since no review has seen them; with the "not
-  fixed" rows, they are what is left for the user.
+  fixed" rows, they are what is left for the user, and they count as open
+  findings under the merge rule above, so the user merges.
